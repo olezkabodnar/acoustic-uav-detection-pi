@@ -20,7 +20,7 @@ from scipy import signal
 # ---------- Settings ----------
 WINDOW = 1024          # samples in one FFT window (1024 / 16000 Hz = 64 ms)
 OVERLAP = 512          # windows overlap by half, so the picture is smoother
-MAX_FREQ = 4000        # highest frequency to show in the picture (Hz)
+MAX_FREQ = 24000       # highest frequency to show in the picture (Hz); 24000 = everything a 48 kHz recording holds
 TOP_PEAKS = 5          # how many strongest frequencies to print
 OUT_FOLDER = "outputs/spectrograms"
 
