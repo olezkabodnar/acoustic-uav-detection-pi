@@ -1,0 +1,12 @@
+{
+  "file": "2026-12-04T20-45-27Z_throttle_high.wav",
+  "label": "throttle_high",
+  "start_utc": "2026-12-04T20:45:27.929076+00:00",
+  "seconds": 15.0,
+  "sample_rate": 48000,
+  "bits": 24,
+  "channel": "left",
+  "microphone": "snd_rpi_googlevoicehat_soundcar: Google voiceHAT SoundCard HiFi voicehat-hifi-0 (hw:3,0)",
+  "clock_synchronised": true,
+  "gaps_in_audio": false
+}
