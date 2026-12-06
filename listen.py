@@ -9,6 +9,7 @@ import time
 import sounddevice as sd
 
 from harmonic import harmonic_score, THRESHOLD
+from led import led_on, led_off
 
 MIC_NAME = "googlevoicehat"      # the INMP441 sound card
 RATE = 48000
@@ -34,8 +35,11 @@ try:
 
             now = time.strftime("%H:%M:%S")
             if score >= THRESHOLD:
+                led_on()
                 print(now, "  DRONE      f0 =", round(f0), "Hz   score =", round(score, 1), "  (", ms, "ms )")
             else:
+                led_off()
                 print(now, "  no drone   score =", round(score, 1), "  (", ms, "ms )")
 except KeyboardInterrupt:
+    led_off()
     print("Stopped.")

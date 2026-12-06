@@ -11,7 +11,8 @@ import time
 
 import sounddevice as sd
 
-from harmonic import harmonic_score, spectrum_db
+from harmonic import harmonic_score, spectrum_db, THRESHOLD
+from led import led_on, led_off
 
 MIC_NAME = "googlevoicehat"      # the INMP441 sound card
 RATE = 48000
@@ -34,10 +35,15 @@ try:
             score, f0 = harmonic_score(sound, RATE)
             ms = round((time.time() - start) * 1000)
 
+            if score >= THRESHOLD:                  # LED on the Pi shows the decision too
+                led_on()
+            else:
+                led_off()
+
             freqs, db = spectrum_db(sound, RATE)
             spectrum = db[freqs <= SHOW_MAX_HZ]          # only 0-8000 Hz
 
             numbers = " ".join(str(round(value)) for value in spectrum)
             print(time.strftime("%H:%M:%S"), round(score, 1), round(f0), ms, numbers, flush=True)
 except (KeyboardInterrupt, BrokenPipeError):     # stopped, or the dashboard was closed
-    pass
+    led_off()
